@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Saifur Rahman Saif - Physicist, Engineer, and Olympiad Winner.">
+    <title>Saifur Rahman Saif | Portfolio</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE THEME --- */
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --text-main: #c5c6c7;
+            --text-white: #66fcf1; /* Cyber Cyan/Green mix */
+            --accent: #45a29e;
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        
+        /* --- STRUCTURE --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section { padding: 80px 0; border-bottom: 1px solid #1f2833; }
+        section:last-of-type { border-bottom: none; }
+
+        .mono { font-family: var(--font-mono); }
+        .accent { color: var(--text-white); }
+        
+        h2 {
+            color: var(--text-white);
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::after {
+            content: "";
+            height: 1px;
+            background: #2d3844;
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero h3 {
+            font-size: clamp(25px, 5vw, 50px);
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-family: var(--font-mono);
+        }
+
+        .btn {
+            border: 1px solid var(--text-white);
+            color: var(--text-white);
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            display: inline-block;
+            margin-top: 30px;
+        }
+        
+        .btn:hover { background: rgba(102, 252, 241, 0.1); }
+
+        /* --- ABOUT --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .education-list {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            border-left: 2px solid var(--accent);
+            padding-left: 20px;
+        }
+        
+        .edu-item { margin-bottom: 20px; }
+        .edu-item strong { color: #fff; display: block; }
+
+        /* --- PROJECTS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 5px;
+            transition: 0.3s;
+            position: relative;
+            top: 0;
+        }
+        
+        .card:hover { top: -5px; box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7); }
+
+        .card h3 { color: #fff; margin: 15px 0 10px 0; }
+        
+        .tech-stack {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* --- HONORS LIST --- */
+        .category-title {
+            color: var(--accent);
+            font-family: var(--font-mono);
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .honor-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .honor-table tr { border-bottom: 1px solid #2d3844; }
+        .honor-table td { padding: 15px 10px; }
+        
+        .year-col { font-family: var(--font-mono); color: var(--accent); width: 120px; }
+        .award-col { color: #fff; font-weight: 600; }
+        .rank-col { text-align: right; color: var(--text-white); font-family: var(--font-mono); font-size: 0.9rem;}
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .about-content { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <!-- HERO -->
+        <section class="hero">
+            <span class="mono accent">Hi, my name is</span>
+            <h1>Saifur Rahman Saif.</h1>
+            <h3>I engineer solutions for reality.</h3>
+            <p style="max-width: 600px;">
+                Physicist, Olympiad Winner, and Full-Stack Developer.
+                From scoring 169/200 in Physics to ranking 138th nationally in coding talent hunts, 
+                I combine raw computational logic with a passion for building helpful software.
+            </p>
+            <div>
+                <a href="#projects" class="btn">View My Code</a>
+                <a href="#achievements" class="btn" style="margin-left:10px; border-color:var(--accent); color:var(--accent);">See Awards</a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2><span class="accent">01.</span> About Me</h2>
+            <div class="about-content">
+                <div>
+                    <p style="margin-bottom:20px;">
+                        I have a unique background. I spent 11 years in the Madrasah system, where I memorized texts and developed deep discipline. I pivoted to Science, achieving a **GPA of 5.00** in both SSC and HSC, excelling in Physics (169/200) and Higher Math (162/200).
+                    </p>
+                    <p>
+                        But I'm not just a student. I am a builder. When my **Grandmother suffered a minor stroke**, I realized how fragmented our healthcare info is. I didn't complain; I coded **"Doctors Hub"** to fix it.
+                    </p>
+                    <p>
+                        I am currently applying to US universities to further my research in Quantum Physics and Computer Engineering.
+                    </p>
+                    <ul style="display:grid; grid-template-columns: 1fr 1fr; margin-top:20px; font-family:var(--font-mono); font-size:0.9rem;">
+                        <li>▹ Physics & Astronomy</li>
+                        <li>▹ JavaScript (ES6+)</li>
+                        <li>▹ Python</li>
+                        <li>▹ Mathematical Modeling</li>
+                    </ul>
+                </div>
+                
+                <div class="education-list">
+                    <div class="edu-item">
+                        <strong>2025: Vashantek Govt. College</strong>
+                        HSC (Science) - GPA 5.00 <br>
+                        <span class="accent">Physics Score: 169/200</span>
+                    </div>
+                    <div class="edu-item">
+                        <strong>2023: Baoniabad Islamia</strong>
+                        SSC/Dakhil - GPA 5.00 <br>
+                        <span class="accent">7th Regional Rank (General)</span>
+                    </div>
+                    <div class="edu-item">
+                        <strong>Certifications</strong>
+                        MIT (Quantum Physics I)<br>
+                        Univ. of Tokyo (Big Bang to Dark Energy)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AWARDS (UPDATED WITH ALL RANKS) -->
+        <section id="achievements">
+            <h2><span class="accent">02.</span> Awards & Honors</h2>
+
+            <div class="category-title">Physics & Astronomy</div>
+            <table class="honor-table">
+                <tr>
+                    <td class="year-col">2024</td>
+                    <td class="award-col">Dhaka University Physics Olympiad (Quantum)</td>
+                    <td class="rank-col">4th Place</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2026*</td>
+                    <td class="award-col">Regional Physics Olympiad (BdPhO)</td>
+                    <td class="rank-col">7th Position</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2025</td>
+                    <td class="award-col">Regional Physics Olympiad (BdPhO)</td>
+                    <td class="rank-col">5th Position</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2024</td>
+                    <td class="award-col">Regional Physics Olympiad (BdPhO)</td>
+                    <td class="rank-col">7th Position</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2022</td>
+                    <td class="award-col">Regional Physics Olympiad (BdPhO)</td>
+                    <td class="rank-col">7th Position</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2024</td>
+                    <td class="award-col">ClimateScience Olympiad (Global)</td>
+                    <td class="rank-col">Semi-Finalist</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2023</td>
+                    <td class="award-col">National Olympiad on Astronomy & Astrophysics</td>
+                    <td class="rank-col">4th (Regional)</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2024</td>
+                    <td class="award-col">Bangladesh Biology Olympiad (bdbo)</td>
+                    <td class="rank-col">National Round</td>
+                </tr>
+            </table>
+
+            <div class="category-title">Talent Search & Merit</div>
+            <table class="honor-table">
+                <tr>
+                    <td class="year-col">2022, 23</td>
+                    <td class="award-col">Bangabandhu Innovative Talent Hunt</td>
+                    <td class="rank-col">Best Talent (Region)</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2022, 23</td>
+                    <td class="award-col">National Education Week</td>
+                    <td class="rank-col">Best Student (Region)</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2023</td>
+                    <td class="award-col">Udvash National Talent Hunt</td>
+                    <td class="rank-col">138th (National)</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2025</td>
+                    <td class="award-col">Spondon National Talent Hunt</td>
+                    <td class="rank-col">28th Rank</td>
+                </tr>
+                <tr>
+                    <td class="year-col">2023</td>
+                    <td class="award-col">Spondon National Talent Hunt</td>
+                    <td class="rank-col">102nd Rank</td>
+                </tr>
+            </table>
+
+            <div class="category-title">Leadership & Culture</div>
+            <table class="honor-table">
+                <tr>
+                    <td class="year-col">Multiple</td>
+                    <td class="award-col">National Debate Competition (Art Comp)</td>
+                    <td class="rank-col">1st Position (Region)</td>
+                </tr>
+                <tr>
+                    <td class="year-col">Multiple</td>
+                    <td class="award-col">Poem Recitation (National Art Comp)</td>
+                    <td class="rank-col">1st Position (Region)</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2><span class="accent">03.</span> Impact Projects</h2>
+            <div class="project-grid">
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <i class="fa-regular fa-folder-open fa-2x accent"></i>
+                        <a href="https://saifurrahmansaif-gif.github.io/productree/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-lg"></i></a>
+                    </div>
+                    <h3>Productree</h3>
+                    <p>
+                        Academic burnout is real. I made this to keep myself focused during Olympiad training. It's a logic-based productivity timer helping students track "Deep Work."
+                    </p>
+                    <div class="tech-stack">
+                        <span>JavaScript</span>
+                        <span>Logic</span>
+                        <span>CSS3</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <i class="fa-solid fa-heart-pulse fa-2x accent"></i>
+                        <a href="https://saifurrahmansaif-gif.github.io/doctorshub/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-lg"></i></a>
+                    </div>
+                    <h3>Doctors Hub</h3>
+                    <p>
+                        When my <strong>Grandmother had a minor stroke</strong>, we struggled to find specialists in Dhaka. I aggregated doctor data into this searchable portal so no one else has to panic.
+                    </p>
+                    <div class="tech-stack">
+                        <span>Search Algo</span>
+                        <span>Data Aggregation</span>
+                        <span>UI/UX</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <i class="fa-solid fa-graduation-cap fa-2x accent"></i>
+                        <a href="https://saifurrahmansaif-gif.github.io/scholarships/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-lg"></i></a>
+                    </div>
+                    <h3>Scholarship Finder</h3>
+                    <p>
+                        I was exhausted hunting for scholarships manually. This tool filters opportunities for Bangladeshi students, democratizing access to education funding.
+                    </p>
+                    <div class="tech-stack">
+                        <span>Filters</span>
+                        <span>JSON</span>
+                        <span>Frontend</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" style="text-align: center; padding: 100px 0;">
+            <p class="mono accent">04. What's Next?</p>
+            <h1 style="color: white; font-size: 3rem; margin: 20px 0;">Get In Touch</h1>
+            <p style="max-width: 600px; margin: 0 auto 40px auto; color: #8892b0;">
+                I am currently open to discussion regarding research, physics, or web development opportunities.
+            </p>
+            <a href="mailto:saifsaifurrahman193@gmail.com" class="btn">Say Hello</a>
+
+            <div style="margin-top: 50px; font-size: 1.5rem;">
+                <a href="https://github.com/saifurrahmansaif-gif" style="margin: 0 15px;"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/saifur-rahman-saif-68231b339/" style="margin: 0 15px;"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:saifsaifurrahman193@gmail.com" style="margin: 0 15px;"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            
+            <br>
+            <a href="mailto:saifsaifurrahman193@gmail.com?subject=CV%20Request&body=Hi%20Saif,%20please%20send%20me%20your%20CV." style="font-family: var(--font-mono); font-size: 0.8rem; border-bottom: 1px dashed #555; padding-bottom: 2px;">Request Official Resume (CV)</a>
+        </section>
+
+    </main>
+    
+    <footer style="text-align: center; padding: 20px; font-family: var(--font-mono); font-size: 0.8rem; color: #555;">
+        Built by Saifur Rahman Saif
+    </footer>
+
+</body>
+</html>
